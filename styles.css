@@ -1,0 +1,59 @@
+* { box-sizing:border-box }
+body { margin:0; background:#348d81; font:500 20px Alexandria, sans-serif; letter-spacing:-.2px }
+main { max-width:393px; margin:auto; padding:69px 16px 36px; text-align:center }
+.car { display:block; width:79px; height:60px; margin:0 auto 39px }
+.card { width:100%; max-width:331px; margin:auto; background:#fafafa; color:#348d81; border-radius:47px; overflow:hidden; text-align:left }
+fieldset { margin:0; padding:11px clamp(16px, 8vw, 36px) 5px; border:0; min-inline-size:0 }
+legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+label { display:flex; align-items:center; cursor:pointer }
+.option { min-height:36px; gap:14px; padding:3px 0 3px 18px }
+.option + .option { border-top:2px solid #348d81 }
+input[type=checkbox] { appearance:none; flex:none; width:19px; height:19px; margin:0; border:2px solid #348d81; border-radius:50%; cursor:pointer }
+input[type=checkbox]:checked { background:#348d81; box-shadow:inset 0 0 0 3px #fafafa }
+.field { gap:8px; min-height:41px; padding:0 20px 0 33px; border-top:3px solid #348d81 }
+.field:last-child { min-height:49px; padding-bottom:4px }
+.field input { width:100%; min-width:0; height:32px; border:0; background:transparent; color:#06493f; font:inherit }
+:focus-visible { outline:2px solid #06493f; outline-offset:2px }
+button { display:block; width:218px; min-height:42px; margin:56px auto 0; border:0; border-radius:17px; background:#047364; color:#fafafa; font:inherit; letter-spacing:inherit; cursor:pointer }
+.note { max-width:280px; margin:17px auto 0; color:#fff; font-size:13px; line-height:1.5 }
+@media (max-width:365px) { .option { font-size:16px; padding-left:8px; gap:9px } }
+
+html { scroll-behavior:smooth }
+body { background:#047364 }
+[hidden] { display:none !important }
+a { color:inherit }
+main { padding:0; max-width:none }
+.home { min-height:1510px; color:white; background:linear-gradient(to bottom,#047364 261px,#2f8a7e 444px,#5ca39a 636px,#bed9d6 769px,#fafafa 1042px) }
+.hero { height:852px; position:relative }
+.logo { position:absolute; width:83px; height:83px; object-fit:cover; top:55px; left:50%; transform:translateX(-50%) }
+.hero h1 { position:absolute; width:100%; margin:0; top:384px; line-height:.87; font-size:48px; font-weight:900; letter-spacing:-.48px }
+.hero a { display:inline-block; text-decoration:none }
+.hero-line { display:block; width:3px; height:39px; margin:4px auto 0 }
+.products { padding:52px 16px 70px; color:#007667; scroll-margin-top:25px }
+.products h2 { font-size:20px; font-weight:500; max-width:283px; min-height:60px; margin:0 auto 52px; line-height:1.07 }
+.products strong { font-weight:800 }
+.tile-grid { width:min(312px,100%); aspect-ratio:312/347; position:relative; margin:auto }
+.insurance-tile { position:absolute; width:22.36%; height:16.57%; left:calc(var(--col) * 25.88%); top:calc(var(--row) * 20.85%) }
+.insurance-tile:has([aria-expanded="true"]) { z-index:1 }
+button.insurance { position:relative; z-index:1; width:100%; height:100%; min-height:0; margin:0; padding:0; border:0; border-radius:50%; background:transparent }
+button.insurance:focus-visible { outline:2px solid #007667; outline-offset:3px }
+.insurance-name { position:absolute; top:0; bottom:0; left:0; display:flex; align-items:center; width:max-content; padding:0 16px 0 calc(min(312px, 100vw - 32px) * .2236 + 12px); border-radius:999px; background:#fafafa; box-shadow:0 2px 8px #06493f25; color:#007667; font-weight:700; font-size:clamp(17px,5.5vw,24px); white-space:nowrap; text-decoration:none }
+.insurance-tile[style*="--col:2"] .insurance-name,.insurance-tile[style*="--col:3"] .insurance-name { left:auto; right:0; padding:0 calc(min(312px, 100vw - 32px) * .2236 + 12px) 0 16px }
+a.insurance-name:hover { text-decoration:underline }
+@media (prefers-reduced-motion:no-preference) {
+  .insurance-name:not([hidden]), .quote-screen:not([hidden]) { animation:figma-dissolve .3s ease-out }
+  .insurance-name[href="#cotizar-auto"]:not([hidden]) { animation:reveal-name .3s ease-out }
+  @keyframes figma-dissolve { from { opacity:0 } to { opacity:1 } }
+  @keyframes reveal-name { from { opacity:0; clip-path:inset(0 50% 0 50% round 30px) } to { opacity:1; clip-path:inset(0 round 30px) } }
+}
+.tile-grid:has([aria-expanded="true"]) button[aria-expanded="false"] { opacity:.55 }
+.insurance img { position:absolute; display:block }
+
+
+.quote-screen { position:relative; max-width:393px; margin:auto; padding:69px 16px 36px; min-height:100svh }
+body:has(.quote-screen:not([hidden])) { background:#348d81 }
+.back { position:absolute; top:20px; left:24px; color:white; font-size:14px; text-decoration:none }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  .insurance { transition:none }
+}
