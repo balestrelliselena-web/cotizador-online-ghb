@@ -27,7 +27,7 @@ main { padding:0; max-width:none }
 .hero { height:852px; position:relative }
 .logo { position:absolute; width:83px; height:83px; object-fit:cover; top:55px; left:50%; transform:translateX(-50%) }
 .hero h1 { position:absolute; width:100%; margin:0; top:384px; line-height:.87; font-size:48px; font-weight:900; letter-spacing:-.48px }
- .hero-line { position:absolute; display:block; width:3px; height:39px; top:432px; left:50%; transform:translateX(-50%); pointer-events:none }
+
 .products { padding:52px 16px 70px; color:#007667; scroll-margin-top:25px }
 .products h2 { font-size:20px; font-weight:500; max-width:283px; min-height:60px; margin:0 auto 52px; line-height:1.07 }
 .products strong { font-weight:800 }
@@ -116,3 +116,31 @@ body:has(.quote-screen:not([hidden])) { background:#348d81 }
 .tile-grid[data-expanded="accidentes"] [data-product="accidentes"] { --x:0.00000%; --y:82.13256% }
 [data-product="accidentes"] .insurance-name { --label-x:116.0957%; --label-y:24.3478% }
 @media(max-width:392px) { .tile-grid { margin-left:max(0px, calc((100% - min(312px, (100vw - 20px) * 312 / 364)) / 2 - 9px)) } }
+
+.hero-title { display:inline-block; text-decoration:none }
+.hero-title span { display:inline-block }
+.support { max-width:205px; margin:52px auto 0; font-size:14px }
+.support p { margin:0 0 12px }
+.support p:first-child { font-size:18px; font-weight:700 }
+.support a { display:inline-flex; min-width:44px; min-height:44px; align-items:center; justify-content:center }
+
+.tile-grid[data-expanded="comercio"] [data-product="vida"] { --x:0%; --y:62.54% }
+@media (prefers-reduced-motion:no-preference) {
+  .tile-grid[data-expanded="comercio"] [data-product="vida"] { animation:clear-comercio .3s ease-out }
+  @keyframes clear-comercio { from { transform:translate(118.2%, -124.7%) } to { transform:translate(0,0) } }
+}
+
+.quote-screen { padding:129px 16px 36px }
+.quote-back { position:absolute; top:35px; left:33px; min-height:36px; display:flex; align-items:center; gap:10px; text-decoration:none; color:#fafafa }
+.vehicle-icon { display:block; width:79px; height:65px; margin:0 auto }
+#cotizar-moto .vehicle-icon { width:95px }
+.quote-screen h2 { display:grid; place-items:center; min-height:54px; margin:22px 0 -3px; color:#fafafa; opacity:.9; font-size:clamp(23px, 8vw, 30px); line-height:1.07 }
+.quote-screen .card { border-radius:31px; min-height:162px; padding-top:8px }
+#cotizar-moto .card { min-height:122px }
+.quote-screen .option { white-space:nowrap; font-size:clamp(14px, 5vw, 20px); padding-left:10px }
+.quote-screen .other-data { margin-top:26px; margin-bottom:-5px }
+#cotizar-moto .other-data { margin-top:14px }
+.quote-screen .field { width:100%; max-width:331px; min-height:33px; margin:0 auto 10px; background:#fafafa; border:0; border-radius:47px; color:#348d81; padding:0 20px 0 33px }
+.quote-screen .field input { height:32px }
+.quote-screen button[type=submit] { margin-top:55px }
+#cotizar-moto button[type=submit] { margin-top:39px }

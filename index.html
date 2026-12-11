@@ -16,7 +16,7 @@
 <section class="home" id="inicio">
   <header class="hero">
     <img class="logo" src="assets/logo-ghb.webp" alt="GHB Seguros">
-    <h1><a href="#seguros" >Cotizá<br>ahora<img class="hero-line" src="assets/linea-inicio.svg" alt=""></a></h1>
+    <h1><a class="hero-title" href="#seguros" aria-label="Cotizá ahora"><span aria-hidden="true">Cotizá</span><br><span aria-hidden="true">ahora</span></a></h1>
   </header>
   <section class="products" id="seguros" aria-labelledby="insurance-heading">
     <h2 id="insurance-heading">Seleccioná el <strong>tipo de seguro</strong> que querés contratar.</h2>
@@ -24,7 +24,7 @@
       <div class="insurance-pill" aria-hidden="true"></div><div class="insurance-tile" data-product="auto"><button type="button" class="insurance" aria-label="Auto" aria-expanded="false" aria-controls="name-0-0"><img src="assets/icono-auto.svg" alt="" style="inset:0;width:100%;height:100%"></button><a class="insurance-name" id="name-0-0" href="#cotizar-auto" hidden>Auto</a></div>
 <div class="insurance-tile" data-product="retiro"><button type="button" class="insurance" aria-label="Retiro" aria-expanded="false" aria-controls="name-1-0"><img src="assets/fondo-icono.svg" alt="" style="inset:0;width:100%;height:100%"><img src="assets/icono-retiro.svg" alt="" style="left:25%;top:18%;width:50%;height:64%"></button><span class="insurance-name" id="name-1-0" hidden>Retiro</span></div>
 <div class="insurance-tile" data-product="consorcio"><button type="button" class="insurance" aria-label="Consorcio" aria-expanded="false" aria-controls="name-1-1"><img src="assets/fondo-icono-claro.svg" alt="" style="inset:0;width:100%;height:100%"><img src="assets/consorcio-izquierda.svg" alt="" style="left:37%;top:33%;width:29%;height:48%"><img src="assets/consorcio-derecha.svg" alt="" style="left:37%;top:33%;width:29%;height:48%"><img src="assets/icono-consorcio.svg" alt="" style="left:22%;top:25%;width:58%;height:47%"></button><span class="insurance-name" id="name-1-1" hidden>Consorcio</span></div>
-<div class="insurance-tile" data-product="moto"><button type="button" class="insurance" aria-label="Moto" aria-expanded="false" aria-controls="name-2-1"><img src="assets/icono-moto.svg" alt="" style="inset:0;width:100%;height:100%"></button><span class="insurance-name" id="name-2-1" hidden>Moto</span></div>
+<div class="insurance-tile" data-product="moto"><button type="button" class="insurance" aria-label="Moto" aria-expanded="false" aria-controls="name-2-1"><img src="assets/icono-moto.svg" alt="" style="inset:0;width:100%;height:100%"></button><a class="insurance-name" id="name-2-1" href="#cotizar-moto" hidden>Moto</a></div>
 <div class="insurance-tile" data-product="comercio"><button type="button" class="insurance" aria-label="Comercio" aria-expanded="false" aria-controls="name-0-2"><img src="assets/fondo-icono-claro.svg" alt="" style="inset:0;width:100%;height:100%"><img src="assets/icono-comercio.svg" alt="" style="left:22%;top:16%;width:58%;height:64%"></button><span class="insurance-name" id="name-0-2" hidden>Comercio</span></div>
 <div class="insurance-tile" data-product="vida"><button type="button" class="insurance" aria-label="Vida" aria-expanded="false" aria-controls="name-1-2"><img src="assets/fondo-icono.svg" alt="" style="inset:0;width:100%;height:100%"><img src="assets/icono-vida.svg" alt="" style="left:24%;top:20%;width:51%;height:61%"></button><span class="insurance-name" id="name-1-2" hidden>Vida</span></div>
 <div class="insurance-tile" data-product="civil"><button type="button" class="insurance" aria-label="R. Civil" aria-expanded="false" aria-controls="name-2-2"><img src="assets/fondo-icono-claro.svg" alt="" style="inset:0;width:100%;height:100%"><img src="assets/icono-responsabilidad-civil.svg" alt="" style="left:24%;top:23%;width:58%;height:46%"></button><span class="insurance-name" id="name-2-2" hidden>R. Civil</span></div>
@@ -32,24 +32,48 @@
 <div class="insurance-tile" data-product="hogar"><button type="button" class="insurance" aria-label="Hogar" aria-expanded="false" aria-controls="name-2-3"><img src="assets/icono-hogar.svg" alt="" style="inset:0;width:100%;height:100%"></button><span class="insurance-name" id="name-2-3" hidden>Hogar</span></div>
 <div class="insurance-tile" data-product="tecnico"><button type="button" class="insurance" aria-label="Técnico" aria-expanded="false" aria-controls="name-3-3"><img src="assets/icono-tecnico.svg" alt="" style="left:22%;top:14%;width:57%;height:72%"><img src="assets/fondo-icono-claro.svg" alt="" style="inset:0;width:100%;height:100%"></button><span class="insurance-name" id="name-3-3" hidden>Técnico</span></div>
 <div class="insurance-tile" data-product="accidentes"><button type="button" class="insurance" aria-label="Acc. Personales" aria-expanded="false" aria-controls="name-2-4"><img src="assets/icono-accidentes.svg" alt="" style="left:22%;top:12%;width:57%;height:77%"><img src="assets/fondo-icono-claro.svg" alt="" style="inset:0;width:100%;height:100%"></button><span class="insurance-name" id="name-2-4" hidden>Acc. Personales</span></div></div>
+    <footer class="support">
+      <p>¿Tenés dudas o necesitás asistencia?</p>
+      <p>Comunicate con nosotros.</p>
+      <a href="https://wa.me/5491135224715" aria-label="Abrir WhatsApp de GHB"><img src="assets/whatsapp.svg" width="33" height="33" alt=""></a>
+    </footer>
   </section>
 </section>
 <section class="quote-screen" id="cotizar-auto" aria-label="Cotizador de auto" hidden>
-  <img class="car" alt="Auto" src="assets/auto-formulario.svg">
-  <form id="quote">
-    <div class="card">
-      <fieldset>
-        <legend>Cobertura</legend>
+  <a class="quote-back" href="#seguros"><img src="assets/atras.png" width="24" height="25" alt="">Atrás</a>
+  <img class="vehicle-icon" src="assets/auto-formulario.svg" alt="">
+  <form data-vehicle="auto">
+    <h2>Tipo de Cobertura</h2>
+    <fieldset class="card" aria-label="Tipo de Cobertura">
         <label class="option"><input type="checkbox" name="coverage" value="Todo Riesgo">Todo Riesgo</label>
         <label class="option"><input type="checkbox" name="coverage" value="Terceros Completo">Terceros Completo</label>
         <label class="option"><input type="checkbox" name="coverage" value="RC + Pérdidas Totales">RC + Pérdidas Totales</label>
         <label class="option"><input type="checkbox" name="coverage" value="Responsabilidad Civil">Responsabilidad Civil</label>
-      </fieldset>
-      <label class="field">Mi DNI: <input name="dni" inputmode="numeric" required autocomplete="off"></label>
-      <label class="field">Patente: <input name="plate" autocapitalize="characters" required autocomplete="off"></label>
-    </div>
+    </fieldset>
+    <h2 class="other-data">Otros Datos</h2>
+    <label class="field">Mi DNI: <input name="dni" inputmode="numeric" required autocomplete="off"></label>
+    <label class="field">Patente: <input name="plate" autocapitalize="characters" required autocomplete="off"></label>
+    <label class="field">Localidad: <input name="locality" required autocomplete="address-level2"></label>
     <button type="submit">Solicitar Cotización</button>
-    <p class="note" id="quote-error" role="alert" hidden></p>
+    <p class="note" role="alert" hidden></p>
+  </form>
+</section>
+<section class="quote-screen" id="cotizar-moto" aria-label="Cotizador de moto" hidden>
+  <a class="quote-back" href="#seguros"><img src="assets/atras.png" width="24" height="25" alt="">Atrás</a>
+  <img class="vehicle-icon" src="assets/moto-formulario.svg" alt="">
+  <form data-vehicle="moto">
+    <h2>Tipo de Cobertura</h2>
+    <fieldset class="card" aria-label="Tipo de Cobertura">
+        <label class="option"><input type="checkbox" name="coverage" value="RC + Robo + Accidente">RC + Robo + Accidente</label>
+        <label class="option"><input type="checkbox" name="coverage" value="RC + Robo">RC + Robo</label>
+        <label class="option"><input type="checkbox" name="coverage" value="Responsabilidad Civil">Responsabilidad Civil</label>
+    </fieldset>
+    <h2 class="other-data">Otros Datos</h2>
+    <label class="field">Mi DNI: <input name="dni" inputmode="numeric" required autocomplete="off"></label>
+    <label class="field">Patente: <input name="plate" autocapitalize="characters" required autocomplete="off"></label>
+    <label class="field">Localidad: <input name="locality" required autocomplete="address-level2"></label>
+    <button type="submit">Solicitar Cotización</button>
+    <p class="note" role="alert" hidden></p>
   </form>
 </section>
 </main>
