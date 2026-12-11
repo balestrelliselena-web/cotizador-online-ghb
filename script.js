@@ -1,5 +1,6 @@
 const home = document.querySelector('#inicio');
 const quoteScreen = document.querySelector('#cotizar-auto');
+const tileGrid = document.querySelector('.tile-grid');
 const insuranceIcons = [...document.querySelectorAll('button.insurance')];
 const whatsapp = 'https://wa.me/5491135224715';
 
@@ -16,6 +17,7 @@ function renderRoute() {
 
 insuranceIcons.forEach(icon => {
   icon.addEventListener('click', () => {
+    tileGrid.dataset.expanded = icon.parentElement.dataset.product;
     insuranceIcons.forEach(other => {
       const expanded = other === icon;
       other.setAttribute('aria-expanded', String(expanded));

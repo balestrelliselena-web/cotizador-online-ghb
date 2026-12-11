@@ -27,21 +27,31 @@ main { padding:0; max-width:none }
 .hero { height:852px; position:relative }
 .logo { position:absolute; width:83px; height:83px; object-fit:cover; top:55px; left:50%; transform:translateX(-50%) }
 .hero h1 { position:absolute; width:100%; margin:0; top:384px; line-height:.87; font-size:48px; font-weight:900; letter-spacing:-.48px }
-.hero a { display:inline-block; text-decoration:none }
-.hero-line { display:block; width:3px; height:39px; margin:4px auto 0 }
+ .hero-line { position:absolute; display:block; width:3px; height:39px; top:432px; left:50%; transform:translateX(-50%); pointer-events:none }
 .products { padding:52px 16px 70px; color:#007667; scroll-margin-top:25px }
 .products h2 { font-size:20px; font-weight:500; max-width:283px; min-height:60px; margin:0 auto 52px; line-height:1.07 }
 .products strong { font-weight:800 }
-.tile-grid { width:min(312px,100%); aspect-ratio:312/347; position:relative; margin:auto }
-.insurance-tile { position:absolute; width:22.36%; height:16.57%; left:calc(var(--col) * 25.88%); top:calc(var(--row) * 20.85%) }
-.insurance-tile:has([aria-expanded="true"]) { z-index:1 }
-button.insurance { position:relative; z-index:1; width:100%; height:100%; min-height:0; margin:0; padding:0; border:0; border-radius:50%; background:transparent }
+/* Positions are measured against the 312 × 347 Figma component. */
+.tile-grid { width:min(312px, calc((100vw - 20px) * 312 / 364)); aspect-ratio:312/347; position:relative; margin:auto; container-type:inline-size }
+.insurance-tile { position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h) }
+button.insurance { position:relative; width:100%; height:100%; min-height:0; margin:0; padding:0; border:0; border-radius:50%; background:transparent }
 button.insurance:focus-visible { outline:2px solid #007667; outline-offset:3px }
-.insurance-name { position:absolute; top:0; bottom:0; left:0; display:flex; align-items:center; width:max-content; padding:0 16px 0 calc(min(312px, 100vw - 32px) * .2236 + 12px); border-radius:999px; background:#fafafa; box-shadow:0 2px 8px #06493f25; color:#007667; font-weight:700; font-size:clamp(17px,5.5vw,24px); white-space:nowrap; text-decoration:none }
-.insurance-tile[style*="--col:2"] .insurance-name,.insurance-tile[style*="--col:3"] .insurance-name { left:auto; right:0; padding:0 calc(min(312px, 100vw - 32px) * .2236 + 12px) 0 16px }
-a.insurance-name:hover { text-decoration:underline }
+.insurance img { position:absolute; display:block; pointer-events:none }
+.insurance-pill,.insurance-name { position:absolute }
+.insurance-pill { display:none; left:var(--pill-x); top:var(--pill-y); width:var(--pill-w); height:var(--pill-h); border-radius:999px; background:#fafafa; box-shadow:0 2px 5px #0002 }
+.tile-grid[data-expanded] .insurance-pill { display:block }
+.insurance-name { z-index:3; left:var(--label-x); top:var(--label-y); color:#007667; font-weight:700; font-size:7.6923cqw; line-height:1.21; white-space:nowrap; text-decoration:none }
+.tile-grid[data-expanded] .insurance-tile button[aria-expanded="false"] { opacity:.55 }
+.insurance-tile:has([aria-expanded="true"]) { z-index:2 }
+.tile-grid[data-expanded="comercio"] button[aria-label="R. Civil"] { opacity:1; outline:5px solid #fafafa }
 @media (prefers-reduced-motion:no-preference) {
-  .insurance-name:not([hidden]), .quote-screen:not([hidden]) { animation:figma-dissolve .3s ease-out }
+  .tile-grid[data-expanded="auto"] .insurance-tile { transition:left .3s ease-out, top .3s ease-out }
+  .tile-grid[data-expanded="auto"] .insurance-pill { animation:expand-auto .3s ease-out }
+  .tile-grid[data-expanded] .insurance-name:not([hidden]), .quote-screen:not([hidden]) { animation:figma-dissolve .3s ease-out }
+  @keyframes expand-auto { from { clip-path:inset(0 55% 0 0 round 30px) } to { clip-path:inset(0 round 30px) } }
+  @keyframes figma-dissolve { from { opacity:0 } to { opacity:1 } }
+}
+.quote-screen:not([hidden]) { animation:figma-dissolve .3s ease-out }
   .insurance-name[href="#cotizar-auto"]:not([hidden]) { animation:reveal-name .3s ease-out }
   @keyframes figma-dissolve { from { opacity:0 } to { opacity:1 } }
   @keyframes reveal-name { from { opacity:0; clip-path:inset(0 50% 0 50% round 30px) } to { opacity:1; clip-path:inset(0 round 30px) } }
@@ -52,8 +62,57 @@ a.insurance-name:hover { text-decoration:underline }
 
 .quote-screen { position:relative; max-width:393px; margin:auto; padding:69px 16px 36px; min-height:100svh }
 body:has(.quote-screen:not([hidden])) { background:#348d81 }
-.back { position:absolute; top:20px; left:24px; color:white; font-size:14px; text-decoration:none }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
   .insurance { transition:none }
 }
+
+[data-product="auto"] { --x:0.00000%; --y:0.00000%; --w:22.36218%; --h:16.57061% }
+[data-product="retiro"] { --x:26.13462%; --y:0.00000%; --w:22.10256%; --h:16.76369% }
+[data-product="consorcio"] { --x:26.00321%; --y:20.85591%; --w:22.36218%; --h:16.57061% }
+[data-product="moto"] { --x:52.00962%; --y:20.85591%; --w:22.36218%; --h:16.57061% }
+[data-product="comercio"] { --x:0.00000%; --y:41.71470%; --w:22.36218%; --h:16.57061% }
+[data-product="vida"] { --x:26.13462%; --y:41.61671%; --w:22.10256%; --h:16.76369% }
+[data-product="civil"] { --x:52.00962%; --y:41.71470%; --w:22.36218%; --h:16.57061% }
+[data-product="bici"] { --x:26.50962%; --y:62.47550%; --w:22.10256%; --h:16.76369% }
+[data-product="hogar"] { --x:52.13782%; --y:62.47550%; --w:22.10256%; --h:16.76369% }
+[data-product="tecnico"] { --x:77.63782%; --y:62.57061%; --w:22.36218%; --h:16.57061% }
+[data-product="accidentes"] { --x:52.00962%; --y:83.42939%; --w:22.36218%; --h:16.57061% }
+.tile-grid[data-expanded="auto"] { --pill-x:0.32051%; --pill-y:0.00000%; --pill-w:50.32051%; --pill-h:16.71470% }
+.tile-grid[data-expanded="auto"] [data-product="retiro"] { --x:52.24359%; --y:0.00000% }
+[data-product="auto"] .insurance-name { --label-x:116.0957%; --label-y:20.8696% }
+.tile-grid[data-expanded="retiro"] { --pill-x:26.13462%; --pill-y:0.00000%; --pill-w:55.91346%; --pill-h:16.76369% }
+[data-product="retiro"] .insurance-name { --label-x:121.0267%; --label-y:20.6292% }
+.tile-grid[data-expanded="consorcio"] { --pill-x:0.00000%; --pill-y:20.46110%; --pill-w:71.15385%; --pill-h:16.71470% }
+.tile-grid[data-expanded="consorcio"] [data-product="consorcio"] { --x:0.00000%; --y:20.46110% }
+.tile-grid[data-expanded="consorcio"] [data-product="moto"] { --x:77.56410%; --y:20.74928% }
+[data-product="consorcio"] .insurance-name { --label-x:114.6625%; --label-y:20.8696% }
+.tile-grid[data-expanded="moto"] { --pill-x:52.24359%; --pill-y:20.74928%; --pill-w:50.32051%; --pill-h:16.71470% }
+.tile-grid[data-expanded="moto"] [data-product="moto"] { --x:52.24359%; --y:20.74928% }
+[data-product="moto"] .insurance-name { --label-x:114.6625%; --label-y:20.8696% }
+.tile-grid[data-expanded="comercio"] { --pill-x:0.00000%; --pill-y:41.78674%; --pill-w:71.15385%; --pill-h:16.71470% }
+.tile-grid[data-expanded="comercio"] [data-product="civil"] { --x:88.46154%; --y:41.49856% }
+[data-product="comercio"] .insurance-name { --label-x:114.6625%; --label-y:21.3043% }
+.tile-grid[data-expanded="vida"] { --pill-x:26.28205%; --pill-y:41.78674%; --pill-w:48.07692%; --pill-h:16.71470% }
+.tile-grid[data-expanded="vida"] [data-product="civil"] { --x:77.56410%; --y:41.78674% }
+[data-product="vida"] .insurance-name { --label-x:116.6763%; --label-y:21.6435% }
+.tile-grid[data-expanded="civil"] { --pill-x:51.92308%; --pill-y:41.78674%; --pill-w:56.08974%; --pill-h:16.71470% }
+.tile-grid[data-expanded="civil"] [data-product="civil"] { --x:51.92308%; --y:41.78674% }
+[data-product="civil"] .insurance-name { --label-x:114.6625%; --label-y:24.3478% }
+.tile-grid[data-expanded="bici"] { --pill-x:0.32051%; --pill-y:62.53602%; --pill-w:47.75641%; --pill-h:16.71470% }
+.tile-grid[data-expanded="bici"] [data-product="bici"] { --x:0.32051%; --y:62.53602% }
+[data-product="bici"] .insurance-name { --label-x:117.9959%; --label-y:24.0674% }
+.tile-grid[data-expanded="hogar"] { --pill-x:25.96154%; --pill-y:62.24784%; --pill-w:54.16667%; --pill-h:16.71470% }
+.tile-grid[data-expanded="hogar"] [data-product="hogar"] { --x:25.96154%; --y:62.24784% }
+.tile-grid[data-expanded="hogar"] [data-product="bici"] { --x:0.32051%; --y:62.53602% }
+.tile-grid[data-expanded="hogar"] [data-product="tecnico"] { --x:83.40705%; --y:62.57061% }
+[data-product="hogar"] .insurance-name { --label-x:117.9959%; --label-y:24.0674% }
+.tile-grid[data-expanded="tecnico"] { --pill-x:51.92308%; --pill-y:62.82421%; --pill-w:58.65385%; --pill-h:16.71470% }
+.tile-grid[data-expanded="tecnico"] [data-product="tecnico"] { --x:51.92308%; --y:62.82421% }
+.tile-grid[data-expanded="tecnico"] [data-product="bici"] { --x:0.00000%; --y:62.53602% }
+.tile-grid[data-expanded="tecnico"] [data-product="hogar"] { --x:25.62821%; --y:62.53602% }
+[data-product="tecnico"] .insurance-name { --label-x:116.0957%; --label-y:26.0870% }
+.tile-grid[data-expanded="accidentes"] { --pill-x:0.00000%; --pill-y:82.13256%; --pill-w:91.98718%; --pill-h:16.71470% }
+.tile-grid[data-expanded="accidentes"] [data-product="accidentes"] { --x:0.00000%; --y:82.13256% }
+[data-product="accidentes"] .insurance-name { --label-x:116.0957%; --label-y:24.3478% }
+@media(max-width:392px) { .tile-grid { margin-left:max(0px, calc((100% - min(312px, (100vw - 20px) * 312 / 364)) / 2 - 9px)) } }
